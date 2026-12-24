@@ -1,0 +1,14 @@
+{
+ "Election": {
+  "pending": 900,
+  "included": 498,
+  "gasUsed": 59926740,
+  "gasLimit": 60000000
+ },
+ "SealedElection": {
+  "pending": 1300,
+  "included": 1125,
+  "gasUsed": 59919348,
+  "gasLimit": 60000000
+ }
+}

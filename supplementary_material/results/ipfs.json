@@ -1,0 +1,9 @@
+{
+ "kubo": "0.38.1",
+ "ballots": 200,
+ "cidMatches": 200,
+ "addMedianMs": 3.33,
+ "addP95Ms": 4.64,
+ "catMedianMs": 0.48,
+ "catP95Ms": 0.77
+}

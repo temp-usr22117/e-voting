@@ -1,0 +1,135 @@
+{
+ "voters": 500,
+ "solc": "0.8.20+commit.a1b79de6.Emscripten.clang",
+ "hardfork": "prague",
+ "proto": {
+  "deploy": 1553964,
+  "addCandidate": 102479,
+  "register": {
+   "n": 500,
+   "min": 51886,
+   "max": 51910,
+   "mean": 51909
+  },
+  "setPeriod": 93845,
+  "castVote": {
+   "n": 500,
+   "min": 120244,
+   "max": 154468,
+   "mean": 120369
+  },
+  "castVoteFirst": [
+   154468,
+   137368,
+   120268,
+   120268
+  ],
+  "at": {
+   "8": 120268,
+   "50": 120268,
+   "100": 120268,
+   "200": 120268,
+   "500": 120268
+  },
+  "finalize": 55822,
+  "reset": 55528
+ },
+ "sealed": {
+  "deploy": 760012,
+  "registerPerVoter": 24653,
+  "castVote": {
+   "n": 500,
+   "min": 53224,
+   "max": 70336,
+   "mean": 53281
+  },
+  "recast": {
+   "n": 50,
+   "min": 31025,
+   "max": 31049,
+   "mean": 31047
+  },
+  "at": {
+   "8": 53224,
+   "50": 53236,
+   "100": 53248,
+   "200": 53248,
+   "500": 53248
+  },
+  "publishTally": 138729
+ },
+ "ballotBytes": {
+  "plain": 154,
+  "enc2": 1138,
+  "enc5": 2446,
+  "enc10": 4626
+ },
+ "storage": {
+  "plain": {
+   "bytes": 154,
+   "stored": 192933,
+   "logged": 61487,
+   "digest": 79492
+  },
+  "enc2": {
+   "bytes": 1138,
+   "stored": 896456,
+   "logged": 85400,
+   "digest": 79492
+  },
+  "enc5": {
+   "bytes": 2446,
+   "stored": 1826985,
+   "logged": 119880,
+   "digest": 79480
+  },
+  "enc10": {
+   "bytes": 4626,
+   "stored": 3370429,
+   "logged": 207040,
+   "digest": 79492
+  },
+  "r128": {
+   "bytes": 128,
+   "stored": 170349,
+   "logged": 60785,
+   "digest": 79492
+  },
+  "r256": {
+   "bytes": 256,
+   "stored": 261137,
+   "logged": 63881,
+   "digest": 79492
+  },
+  "r512": {
+   "bytes": 512,
+   "stored": 442689,
+   "logged": 70050,
+   "digest": 79492
+  },
+  "r1024": {
+   "bytes": 1024,
+   "stored": 805817,
+   "logged": 82411,
+   "digest": 79492
+  },
+  "r2048": {
+   "bytes": 2048,
+   "stored": 1532073,
+   "logged": 107138,
+   "digest": 79492
+  },
+  "r4096": {
+   "bytes": 4096,
+   "stored": 2984585,
+   "logged": 185190,
+   "digest": 79492
+  }
+ },
+ "resetByCandidates": {
+  "2": 48808,
+  "10": 64686,
+  "50": 160897,
+  "100": 284947
+ }
+}

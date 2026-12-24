@@ -1,0 +1,29 @@
+{
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+ "node": "v24.21.0",
+ "trustees": 3,
+ "ops": {
+  "2": {
+   "bytes": 1059,
+   "encMedian": 23.827936,
+   "encP95": 24.553082,
+   "verMedian": 16.080628,
+   "verP95": 16.573863
+  },
+  "5": {
+   "bytes": 2367,
+   "encMedian": 56.100069,
+   "encP95": 58.413408,
+   "verMedian": 35.43096,
+   "verP95": 37.197502
+  },
+  "10": {
+   "bytes": 4547,
+   "encMedian": 103.649816,
+   "encP95": 110.744788,
+   "verMedian": 63.685702,
+   "verP95": 68.027613
+  }
+ },
+ "tally": {}
+}

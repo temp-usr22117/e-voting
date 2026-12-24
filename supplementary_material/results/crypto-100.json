@@ -1,0 +1,18 @@
+{
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+ "node": "v24.21.0",
+ "trustees": 3,
+ "ops": {},
+ "tally": {
+  "100": {
+   "verifyAll": 1611.470096,
+   "aggregate": 28.83823,
+   "shares": 26.286271,
+   "open": 20.857505,
+   "result": [
+    40,
+    60
+   ]
+  }
+ }
+}

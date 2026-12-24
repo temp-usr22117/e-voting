@@ -1,0 +1,20 @@
+{
+  "name": "sealed-ballot-evaluation",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "hardhat test",
+    "gas": "ACCOUNTS=501 hardhat run scripts/gas.js",
+    "capacity": "ACCOUNTS=901 ONLY=Election hardhat run scripts/capacity.js && ACCOUNTS=1301 ONLY=SealedElection hardhat run scripts/capacity.js",
+    "crypto": "node scripts/crypto.js ops && node scripts/crypto.js 100 && node scripts/crypto.js 250 && node scripts/crypto.js 500"
+  },
+  "devDependencies": {
+    "hardhat": "2.30.0",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "ethers": "6.18.0",
+    "solc": "0.8.20",
+    "@openzeppelin/contracts": "4.9.6",
+    "@noble/curves": "1.9.8"
+  }
+}

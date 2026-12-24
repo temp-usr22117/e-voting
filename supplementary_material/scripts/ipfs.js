@@ -1,0 +1,6 @@
+// local Kubo node over its HTTP API (offline, loopback) -> results/ipfs.json
+const B = require("../lib/ballot"), fs = require("fs"); const q = (a, p) => +a.slice().sort((x, y) => x - y)[Math.floor((a.length - 1) * p)].toFixed(2), U = "http://127.0.0.1:5001/api/v0/";
+(async () => { const T = [1, 2, 3].map((i) => B.trustee(i, "e")), K = B.jointKey(T.map((t) => t.pub), "e"), add = [], cat = []; let same = 0;
+  for (let i = 0; i < 200; i++) { const b = B.bytes(B.encrypt(K, i % 2, 2, "v" + i)), f = new FormData(); f.append("file", new Blob([b])); let t = performance.now(); const h = (await (await fetch(U + "add?cid-version=1&raw-leaves=true&pin=true", { method: "POST", body: f })).json()).Hash; add.push(performance.now() - t); if (h === B.cid(B.digest(b))) same++;
+    t = performance.now(); const r = Buffer.from(await (await fetch(U + "cat?arg=" + h, { method: "POST" })).arrayBuffer()); cat.push(performance.now() - t); if (!r.equals(b)) throw 1; }
+  const o = { kubo: "0.38.1", ballots: 200, cidMatches: same, addMedianMs: q(add, .5), addP95Ms: q(add, .95), catMedianMs: q(cat, .5), catP95Ms: q(cat, .95) }; fs.writeFileSync("results/ipfs.json", JSON.stringify(o, null, 1)); console.log(o); })();
