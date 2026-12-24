@@ -1,7 +1,7 @@
 # IPFS Setup for Production Voting System
 
 ## Overview
-This voting system uses **IPFS (InterPlanetary File System)** to store encrypted vote data permanently and verifiably. For real-world use, we use **Pinata** - a production IPFS pinning service that ensures your data stays available forever.
+This voting system uses **IPFS (InterPlanetary File System)** to store vote data permanently and verifiably. For real-world use, we use **Pinata** - a production IPFS pinning service that ensures your data stays available forever.
 
 ## Why IPFS?
 - ✅ **Permanent Storage**: Votes can't be deleted or modified
@@ -83,7 +83,7 @@ You should see:
 3. Verify your vote on IPFS:
    - Open: `https://gateway.pinata.cloud/ipfs/YOUR_CID`
    - Or: `https://ipfs.io/ipfs/YOUR_CID`
-   - You should see the encrypted vote data
+   - You should see the vote data (plain JSON, readable by anyone with the CID)
 
 ---
 
@@ -94,7 +94,7 @@ You should see:
 ```
 1. User casts vote in frontend
    ↓
-2. Frontend encrypts vote data
+2. Frontend builds the vote data (JSON, not encrypted)
    ↓
 3. Backend uploads to Pinata
    ↓
@@ -102,7 +102,7 @@ You should see:
    ↓
 5. Returns Content ID (CID)
    ↓
-6. CID stored on blockchain
+6. Hash derived from the CID, candidate and address stored on blockchain
    ↓
 7. User gets receipt with CID
 ```
@@ -114,7 +114,7 @@ You should see:
    ↓
 2. Open IPFS gateway: ipfs.io/ipfs/{CID}
    ↓
-3. See encrypted vote data
+3. See vote data (not encrypted)
    ↓
 4. Compare hash with blockchain
    ↓
@@ -132,7 +132,7 @@ You should see:
 - **Access**: Public, via Web3.js
 
 ### Layer 2: IPFS (Pinata)
-- **What**: Encrypted full vote data (JSON)
+- **What**: Full vote data (JSON, not encrypted)
 - **Where**: IPFS network, pinned by Pinata
 - **Purpose**: Permanent storage, verifiable content
 - **Access**: Public via CID on any IPFS gateway
@@ -187,7 +187,7 @@ You should see:
 - **Custom**: For large-scale elections
 
 ### Cost per Vote
-- Average vote data: ~5 KB (encrypted JSON)
+- Average vote data: ~5 KB (JSON, not encrypted)
 - Free tier: 200,000+ votes FREE
 - Paid tier: $0.0001 per vote (negligible)
 

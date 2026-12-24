@@ -10,7 +10,7 @@ This is a **decentralized e-voting system** built with blockchain technology to 
 - **Transparency**: All votes are recorded on blockchain
 - **Immutability**: Votes cannot be changed once cast
 - **Verifiability**: Anyone can verify votes using IPFS
-- **Security**: Multiple layers of validation and encryption
+- **Security**: Multiple layers of validation (ballots are not encrypted in this prototype)
 
 ---
 
@@ -232,7 +232,7 @@ This is a **decentralized e-voting system** built with blockchain technology to 
   - Immutable data storage
   - Permanent records
   - Global accessibility
-- **Use Case**: Storing encrypted vote data off-chain
+- **Use Case**: Storing vote data off-chain (not encrypted)
 
 ### **Pinata**
 - **What**: IPFS pinning service
@@ -379,7 +379,7 @@ This is a **decentralized e-voting system** built with blockchain technology to 
   - Collaboration
   - Branching and merging
   - History preservation
-- **Repository**: GitHub - `mclovin22117/Blockchain-e-voting`
+- **Repository**: GitHub - `temp-usr22117/e-voting`
 - **Use Case**: Source code management, version control
 
 ### **npm (Node Package Manager)**
@@ -478,7 +478,7 @@ User Browser
 MetaMask
     ↓ (2) Sign transaction
 Frontend (React)
-    ↓ (3) Encrypt vote data
+    ↓ (3) Send vote data (not encrypted)
 Backend API (Express)
     ↓ (4) Upload to IPFS
 Pinata (IPFS)
@@ -498,7 +498,7 @@ User has CID from receipt
 Browser
     ↓ (2) Request: ipfs.io/ipfs/{CID}
 IPFS Network
-    ↓ (3) Returns encrypted vote data
+    ↓ (3) Returns vote data (not encrypted)
 Browser
     ↓ (4) Display JSON
 User verifies vote
@@ -803,4 +803,4 @@ The result is a **robust, secure, and user-friendly voting platform** ready for 
 
 **Last Updated**: November 5, 2025  
 **Project**: Blockchain E-Voting System  
-**Repository**: https://github.com/mclovin22117/Blockchain-e-voting
+**Repository**: https://github.com/temp-usr22117/e-voting

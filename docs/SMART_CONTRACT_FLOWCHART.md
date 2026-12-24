@@ -455,8 +455,8 @@ graph TB
     Contract --> Events[Emit Events]
     Events --> Frontend
     
-    Backend --> EncryptVote[Encrypt Vote Data]
-    EncryptVote --> IPFS
+    Backend --> PrepareVote[Add Timestamp and Version - Not Encrypted]
+    PrepareVote --> IPFS
     IPFS --> ReturnCID[Return IPFS CID]
     ReturnCID --> Backend
     Backend --> Frontend

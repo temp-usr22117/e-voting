@@ -1,6 +1,10 @@
 # Blockchain-based E-Voting System
 
-A secure, decentralized e-voting system built on Ethereum. Features admin-controlled elections, voter registration, encrypted vote storage on IPFS, and MetaMask wallet integration. 
+A research prototype of a decentralized e-voting system built on Ethereum. Features admin-controlled elections, voter registration, vote storage on IPFS, and MetaMask wallet integration.
+
+> **⚠️ Votes are not secret in this prototype.** The ballot stored on IPFS is plain JSON containing the wallet address and the candidate, and the candidate ID is also public on the blockchain. Do not use it for real elections or with real personal data. A sealed-ballot redesign with encrypted ballots is in [`supplementary_material/`](supplementary_material/); it is not yet integrated into this app.
+>
+> The version of the prototype evaluated in the accompanying book chapter is commit `a6971ed`.
 
 **Choose your setup:**
 - 🏠 **Local Development**: Test on Ganache (local blockchain) - perfect for learning and development
@@ -46,7 +50,7 @@ A secure, decentralized e-voting system built on Ethereum. Features admin-contro
 
 ## ✨ Features
 
-- 🔐 **Secure Voting**: Votes stored encrypted on IPFS, hash on blockchain
+- 🔐 **Tamper-Evident Voting**: Votes stored on IPFS (not encrypted), hash on blockchain
 - 👤 **Admin Controls**: Add candidates, register voters, set voting periods
 - 🔒 **One Vote Per Person**: Smart contract enforces single vote per address
 - 📊 **Transparent Results**: Real-time vote tallying on blockchain
@@ -70,8 +74,8 @@ Perfect for testing and development without spending real ETH.
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/mclovin22117/Blockchain-e-voting.git
-cd Blockchain-e-voting
+git clone https://github.com/temp-usr22117/e-voting.git
+cd e-voting
 
 # 2. Install dependencies
 npm install
@@ -115,7 +119,7 @@ cp frontend/.env.example frontend/.env
 3. RPC URL: `http://127.0.0.1:7545`
 4. Chain ID: `1337`
 5. Currency: `ETH`
-6. Import Ganache account (see `GANACHE_ACCOUNTS.md` for private keys)
+6. Import Ganache account (private keys are printed when Ganache starts)
 
 Visit `http://localhost:5173` - you're ready to vote locally! 🎉
 
@@ -133,8 +137,7 @@ Deploy your own instance to Ethereum network.
 **Quick Deploy:**
 
 See detailed guides:
-- 📖 **[DEPLOY_WITH_REMIX.md](DEPLOY_WITH_REMIX.md)** - Step-by-step deployment
-- 📖 **[QUICK_START.md](QUICK_START.md)** - Fast reference guide
+- 📖 **[DEPLOY_WITH_REMIX.md](docs/DEPLOY_WITH_REMIX.md)** - Step-by-step deployment
 
 **Summary:**
 1. Deploy contract on [Remix IDE](https://remix.ethereum.org/) to Sepolia/Mainnet
@@ -199,12 +202,12 @@ VITE_CHAIN_NAME=Ganache Local
 2. **Connect Wallet**: Click "Connect Wallet" and approve MetaMask
 3. **Login**: System verifies you're registered
 4. **Cast Vote**: Select candidate and confirm transaction
-5. **View Receipt**: Get IPFS hash of encrypted vote for verification
+5. **View Receipt**: Get the IPFS CID of the stored vote (not encrypted) for verification
 
 ## 📁 Project Structure
 
 ```
-Blockchain-e-voting/
+e-voting/
 ├── contracts/           # Solidity smart contracts
 │   ├── Election.sol     # Main voting contract
 │   └── Migrations.sol   # Truffle migrations
@@ -220,19 +223,19 @@ Blockchain-e-voting/
 │   └── .env.example     # Environment template
 ├── migrations/          # Truffle deployment scripts
 ├── build/               # Compiled contract artifacts
+├── supplementary_material/ # Sealed-ballot redesign, tests and results
 ├── Election.abi.json    # Contract ABI (for reference)
 └── *.md                 # Documentation files
 ```
 
 ## 📚 Documentation
 
-- **[QUICK_START.md](QUICK_START.md)** - Fast setup reference (local + production)
-- **[DEPLOY_WITH_REMIX.md](DEPLOY_WITH_REMIX.md)** - Deploy contract with Remix IDE
+- **[LOCAL_STARTUP.md](LOCAL_STARTUP.md)** - Local startup reference
+- **[DEPLOY_WITH_REMIX.md](docs/DEPLOY_WITH_REMIX.md)** - Deploy contract with Remix IDE
 - **[DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md)** - Local development guide
 - **[IPFS_SETUP.md](IPFS_SETUP.md)** - IPFS/Pinata configuration
-- **[GANACHE_ACCOUNTS.md](GANACHE_ACCOUNTS.md)** - Test account private keys
-- **[SMART_CONTRACT_FLOWCHART.md](SMART_CONTRACT_FLOWCHART.md)** - Contract architecture diagrams
-- **[TOOLS_TECHNOLOGIES.md](TOOLS_TECHNOLOGIES.md)** - Complete tech stack reference
+- **[SMART_CONTRACT_FLOWCHART.md](docs/SMART_CONTRACT_FLOWCHART.md)** - Contract architecture diagrams
+- **[TOOLS_TECHNOLOGIES.md](docs/TOOLS_TECHNOLOGIES.md)** - Complete tech stack reference
 
 ## 🛡️ Security Features
 
@@ -346,8 +349,8 @@ This project is for educational and research purposes. Use at your own risk.
 
 ## 📧 Contact & Support
 
-- **Issues**: https://github.com/mclovin22117/Blockchain-e-voting/issues
-- **Discussions**: https://github.com/mclovin22117/Blockchain-e-voting/discussions
+- **Issues**: https://github.com/temp-usr22117/e-voting/issues
+- **Discussions**: https://github.com/temp-usr22117/e-voting/discussions
 
 ## 📄 License
 
