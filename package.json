@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@openzeppelin/contracts": "^4.9.3",
-    "tar": "^8.0.2"
+    "tar": "^8.1.6"
   },
   "type": "module",
   "overrides": {
