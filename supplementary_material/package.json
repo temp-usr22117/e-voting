@@ -10,8 +10,8 @@
     "crypto": "node scripts/crypto.js ops && node scripts/crypto.js 100 && node scripts/crypto.js 250 && node scripts/crypto.js 500"
   },
   "devDependencies": {
-    "hardhat": "2.30.0",
-    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "hardhat": "3.25.0",
+    "@nomicfoundation/hardhat-ethers": "4.2.3",
     "ethers": "6.18.0",
     "solc": "0.8.20",
     "@openzeppelin/contracts": "4.9.6",
